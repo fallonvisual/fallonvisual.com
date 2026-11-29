@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090609">
+<title>FALLON VISUAL — Minecraft Visual Pack</title>
+<style>
+:root{--red:#e5092c;--deep:#760817;--black:#080608;--muted:#b9a8ad}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% 5%,#300811 0,#10070b 38%,#070608 75%);color:#fff;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:linear-gradient(#ffffff0b 1px,transparent 1px),linear-gradient(90deg,#ffffff0b 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 80%)}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;max-width:1160px;margin:auto;padding:0 26px;border-bottom:1px solid #ffffff13}
+.brand{font-weight:1000;letter-spacing:4px;color:#fff;text-shadow:2px 2px 0 #790817,4px 4px 0 #4b0710}
+.brand span{color:var(--red)}
+nav{display:flex;gap:28px}
+nav a{color:#d5c5ca;text-decoration:none;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+nav a:hover{color:#ff2948}
+.hero{min-height:690px;display:flex;align-items:center;justify-content:center;text-align:center;padding:90px 20px 80px;position:relative}
+.hero:before{content:"";position:absolute;width:500px;height:500px;border-radius:50%;background:#d0002922;filter:blur(90px);top:80px;left:calc(50% - 250px)}
+.hero-inner{position:relative;z-index:1;max-width:900px}
+.eyebrow{font-size:11px;letter-spacing:6px;color:#ff667b;text-transform:uppercase;margin-bottom:26px}
+h1{margin:0 auto 22px;font-size:clamp(58px,11vw,120px);line-height:.9;font-weight:1000;letter-spacing:-5px;text-transform:uppercase;transform:perspective(500px) rotateX(8deg);color:transparent;background:linear-gradient(155deg,#ffffff 0%,#e9f7ff 17%,#9db8c9 30%,#ffffff 43%,#829cac 57%,#e8f4fa 72%,#ffffff 86%,#9db4c3 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:1px 1px 0 #d8e7ef,2px 2px 0 #a7bbc7,3px 3px 0 #718895,4px 4px 0 #435c69,5px 5px 0 #263b46,7px 7px 0 #14232c,10px 12px 0 #090f14,0 18px 28px #000,0 0 28px #e5092c55}
+h1 .blood{position:relative;display:inline-block;color:transparent;background:linear-gradient(155deg,#ffffff 0%,#e9f7ff 17%,#9db8c9 30%,#ffffff 43%,#829cac 57%,#e8f4fa 72%,#ffffff 86%,#9db4c3 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+h1{filter:drop-shadow(0 0 8px #c8eaff35)}
+.subtitle{max-width:610px;margin:28px auto 34px;color:#c7b6bc;line-height:1.7;font-size:15px}
+.actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-width:180px;padding:16px 25px;text-decoration:none;font-weight:900;font-size:12px;letter-spacing:2px;text-transform:uppercase;border:1px solid #f21b3e;transition:.2s}
+.btn.primary{background:linear-gradient(135deg,#f0183d,#8c061b);color:white;box-shadow:0 8px 28px #e5092c40}
+.btn.secondary{color:#fff;background:#ffffff08;border-color:#ffffff35}
+.btn:hover{transform:translateY(-4px);filter:brightness(1.2)}
+.scroll{margin-top:66px;color:#866e76;font-size:10px;letter-spacing:4px}
+section{max-width:1100px;margin:auto;padding:75px 24px}
+.section-label{color:#ff536d;letter-spacing:5px;font-size:10px;text-transform:uppercase}
+h2{font-size:clamp(30px,5vw,48px);margin:12px 0 35px;letter-spacing:-1px;text-transform:uppercase}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:linear-gradient(145deg,#1b0b11,#0c090c);border:1px solid #ffffff16;padding:26px;min-height:180px;position:relative;overflow:hidden}
+.card:after{content:"";position:absolute;width:100px;height:100px;border-radius:50%;background:#e5092c22;filter:blur(35px);right:-30px;bottom:-35px}
+.number{font-size:11px;color:#f23a58;letter-spacing:3px}
+.card h3{font-size:17px;letter-spacing:1px;margin:22px 0 10px}
+.card p{color:#a9979e;font-size:13px;line-height:1.65;margin:0}
+.download-panel{border:1px solid #9d1029;background:linear-gradient(110deg,#260811,#10080c 70%);padding:42px;text-align:center;position:relative;overflow:hidden}
+.download-panel:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#e5092c0d 50%,transparent 70%)}
+.download-panel>*{position:relative}
+.download-panel p{color:#c3b0b6;line-height:1.7;font-size:14px}
+.note{font-size:11px!important;color:#8f7a82!important}
+footer{border-top:1px solid #ffffff15;text-align:center;padding:28px 16px;color:#77666d;font-size:10px;letter-spacing:3px}
+@media(max-width:700px){header{height:auto;padding:20px;align-items:flex-start;gap:16px;flex-direction:column}nav{gap:17px;flex-wrap:wrap}nav a{font-size:10px}.hero{min-height:590px}h1{letter-spacing:-3px}.cards{grid-template-columns:1fr}.download-panel{padding:30px 18px}section{padding:58px 20px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">FALLON<span>.</span></div>
+  <nav><a href="#about">О моде</a><a href="#features">Возможности</a><a href="#download">Скачать</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">Minecraft visual experience</div>
+      <h1>FALLON <span class="blood">VISUAL</span></h1>
+      <p class="subtitle">Новый визуальный вайб для Minecraft. Красно-чёрная эстетика, контрастные детали и собственный стиль — выделяйся в каждом мире.</p>
+      <div class="actions">
+        <a class="btn primary" href="#download">Скачать мод</a>
+        <a class="btn secondary" href="#features">Узнать больше</a>
+      </div>
+      <div class="scroll">SCROLL TO EXPLORE&nbsp; ↓</div>
+    </div>
+  </section>
+  <section id="about">
+    <div class="section-label">01 / About</div>
+    <h2>Твой мир. Твой стиль.</h2>
+    <p style="max-width:680px;color:#b9a8ad;line-height:1.8">FALLON VISUAL — концепт визуального оформления для Minecraft. Эта страница — стильная презентация проекта; сам файл мода можно добавить сюда отдельно, когда он будет готов.</p>
+  </section>
+  <section id="features">
+    <div class="section-label">02 / Features</div>
+    <h2>Что внутри</h2>
+    <div class="cards">
+      <article class="card"><div class="number">01 — LOOK</div><h3>RED & BLACK</h3><p>Тёмная атмосфера с насыщенными красными акцентами и выразительной подачей.</p></article>
+      <article class="card"><div class="number">02 — STYLE</div><h3>UNIQUE IDENTITY</h3><p>Фирменный стиль FALLON VISUAL для оформления проекта и сообщества.</p></article>
+      <article class="card"><div class="number">03 — DISPLAY</div><h3>CLEAN DESIGN</h3><p>Аккуратная адаптация под широкие мониторы, ноутбуки и мобильные устройства.</p></article>
+    </div>
+  </section>
+  <section id="download">
+    <div class="download-panel">
+      <div class="section-label">03 / Download</div>
+      <h2>Готов к FALLON?</h2>
+      <p>Кнопка загрузки появится здесь, когда будет готов настоящий файл мода (.jar) или ресурс-пака (.zip).</p>
+      <a class="btn primary" href="mailto:fallonvisual@example.com?subject=FALLON%20VISUAL%20download">Связаться по поводу мода</a>
+      <p class="note">Это демо-сайт. Файл Minecraft-мода пока не приложен.</p>
+    </div>
+  </section>
+</main>
+<footer>FALLON VISUAL · MINECRAFT PROJECT · 2026</footer>
+</body>
+</html>
